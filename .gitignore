@@ -1,0 +1,12 @@
+# Build & test artifacts
+java-api/target/
+java-batch-job/target/
+.pytest_cache/
+**/__pycache__/
+*.pyc
+
+# Local reports & OS files
+security-reports/
+.DS_Store
+.idea/
+*.iml

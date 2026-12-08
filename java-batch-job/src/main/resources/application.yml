@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: loan-batch-job
+  main:
+    web-application-type: none
+
+batch:
+  input-file: ${BATCH_INPUT_FILE:/data/input/loans_eod.dat}
+  output-file: ${BATCH_OUTPUT_FILE:/data/output/loans_eod_out.txt}

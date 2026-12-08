@@ -1,0 +1,85 @@
+services:
+  mainframe-tk5:
+    image: praths/mvs-tk5:latest
+    container_name: mainframe-tk5
+    stdin_open: true
+    tty: true
+    cap_add:
+      - SYS_NICE
+    ports:
+      - "3270:3270"   # TN3270 terminal (TSO / RPF / JES2)
+      - "8038:8038"   # Hercules Web Console
+      - "3505:3505"   # IBM 3505 Socket Card Reader (JCL submit)
+    volumes:
+      - tk5-prt:/opt/tk5/prt
+      - tk5-log:/opt/tk5/log
+      - tk5-dasd-usr:/opt/tk5/dasd.usr
+    networks:
+      - modernization-net
+
+  loan-api:
+    build:
+      context: ./java-api
+      dockerfile: Dockerfile
+    container_name: loan-api
+    ports:
+      - "${LOAN_API_PORT:-8081}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/actuator/health | grep -q UP || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 15s
+    networks:
+      - modernization-net
+
+  loan-batch-job:
+    build:
+      context: ./java-batch-job
+      dockerfile: Dockerfile
+    container_name: loan-batch-job
+    environment:
+      BATCH_INPUT_FILE: /data/input/loans_eod.dat
+      BATCH_OUTPUT_FILE: /data/output/loans_eod_out.txt
+      CLOUD_RUN_TASK_INDEX: "0"
+      CLOUD_RUN_TASK_COUNT: "1"
+    volumes:
+      - batch-output:/data/output
+    networks:
+      - modernization-net
+
+  parity-tests:
+    build:
+      context: .
+      dockerfile: ./tests/Dockerfile
+    container_name: parity-tests
+    depends_on:
+      loan-api:
+        condition: service_healthy
+      loan-batch-job:
+        condition: service_completed_successfully
+      mainframe-tk5:
+        condition: service_started
+    environment:
+      MAINFRAME_HOST: mainframe-tk5
+      MAINFRAME_RDR_PORT: "3505"
+      MAINFRAME_PRINTER_FILE: /opt/tk5/prt/prt00e.txt
+      MAINFRAME_HARDCOPY_LOG: /opt/tk5/log/hardcopy.log
+      JAVA_API_URL: http://loan-api:8080
+      JAVA_BATCH_OUTPUT_FILE: /data/output/loans_eod_out.txt
+    volumes:
+      - tk5-prt:/opt/tk5/prt:ro
+      - tk5-log:/opt/tk5/log:ro
+      - batch-output:/data/output:ro
+    networks:
+      - modernization-net
+
+volumes:
+  tk5-prt:
+  tk5-log:
+  tk5-dasd-usr:
+  batch-output:
+
+networks:
+  modernization-net:
+    driver: bridge
