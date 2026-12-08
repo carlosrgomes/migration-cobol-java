@@ -196,12 +196,6 @@ Crie dois workers em paralelo com escopos de arquivo separados:
 | **Exigência explícita de escalas e `RoundingMode.HALF_UP`** | Impede o erro clássico de usar `double` ou `HALF_EVEN` (Banker's Rounding), que causam divergências de centavos em cálculos financeiros. |
 | **Validação obrigatória (`mvn -B clean test package`)** | Garante que o worker só declare conclusão quando o código compila e passa em todos os testes unitários e `@WebMvcTest`. |
 
-### 4.3 Achados Reais que o Swarm e o MVS 3.8j Pegaram
-1. **Bug de literal `VALUE` no IBM OS/VS COBOL (`IKFCBL00`):** O `cobol-analyst` identificou que `PIC 9(09)V99 VALUE 00000100000.` sem ponto decimal é interpretado como `100000.00` em vez de `1000.00` — corrigido para `VALUE 1000.00.`.
-2. **Escala intermediária obrigatória (6 casas):** Arredondar `WS-MONTHLY-RATE` para 6 casas antes de multiplicar pelo prazo evitou divergência de `$0.08` em `CUST000001`.
-3. **`HALF_UP` obrigatório:** Em `CUST000002`, `69781.86 / 36 = 1938.385 → 1938.39`; `HALF_EVEN` geraria `1938.38`.
-4. **COBOL-74 `PERFORM ... THRU ...-EXIT`:** A execução real no Hercules detectou que `GO TO 2200-EXIT` requer `PERFORM 2200-VALIDATE-AND-CALCULATE THRU 2200-EXIT.` para retornar corretamente ao loop em registros rejeitados.
-
 ---
 
 ## 5. Executando Tudo Localmente no Docker Compose (API + Batch Job + Paridade)
