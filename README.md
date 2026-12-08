@@ -1,7 +1,6 @@
 # Agentic COBOL (Mainframe MVS 3.8j) to Java 21 Modernization (Cloud Run API + Cloud Run Jobs) — Blueprint
 
 > 🌐 **Language:** **English** (default) | [Português (BR)](./README-pt.md)  
-> 📝 **Full Blog Articles:** [English (`Artigo-eng.md`)](./Artigo-eng.md) | [Português (`Artigo.md`)](./Artigo.md)  
 > 👤 **Author:** Carlos Barbero — Google Developer Expert & Google Cloud Ambassador (App Modernization)
 
 A complete, runnable modernization lab demonstrating how to migrate legacy **IBM OS/VS COBOL (ANSI-74)** banking workloads running on a **real IBM S/370 Mainframe emulator (Hercules + MVS 3.8j TK5)** to:

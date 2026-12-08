@@ -5,8 +5,11 @@ java-batch-job/target/
 **/__pycache__/
 *.pyc
 
-# Local reports & OS files
+# Local reports, blog drafts & OS files
 security-reports/
+Artigo.md
+Artigo-eng.md
+*.docx
 .DS_Store
 .idea/
 *.iml

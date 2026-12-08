@@ -1,7 +1,6 @@
 # Modernização de COBOL (Mainframe MVS 3.8j) para Java 21 (Cloud Run API + Cloud Run Jobs) — Blueprint
 
 > 🌐 **Idioma:** [English (padrão)](./README.md) | **Português (BR)**  
-> 📝 **Artigos completos:** [Português (`Artigo.md`)](./Artigo.md) | [English (`Artigo-eng.md`)](./Artigo-eng.md)  
 > 👤 **Autor:** Carlos Barbero — Google Developer Expert & Google Cloud Ambassador (App Modernization)
 
 > Exemplo técnico completo e executável de modernização de sistemas bancários legados em **IBM OS/VS COBOL (ANSI-74)** rodando em um **emulador real de Mainframe IBM S/370 (Hercules + MVS 3.8j TK5)** para:
